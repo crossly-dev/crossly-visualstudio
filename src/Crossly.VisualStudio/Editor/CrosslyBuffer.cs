@@ -85,11 +85,14 @@ namespace Crossly.VisualStudio.Editor
         {
             if (!_timer.Dispatcher.CheckAccess())
             {
+                // Only re-arms the debounce timer on the UI thread: nothing to await, and faults are filed.
+#pragma warning disable VSSDK007
                 ThreadHelper.JoinableTaskFactory.RunAsync(async () =>
                 {
                     await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
                     Restart();
                 }).FileAndForget("crossly/buffer/restart");
+#pragma warning restore VSSDK007
                 return;
             }
             _timer.Stop();
