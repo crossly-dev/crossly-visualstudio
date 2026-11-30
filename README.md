@@ -22,7 +22,7 @@ In Visual Studio: **Extensions > Manage Extensions**, search for **Crossly**, th
 Every release VSIX has [build provenance](https://github.com/crossly-dev/crossly-visualstudio/attestations); check it before installing with:
 
 ```sh
-gh attestation verify crossly-visualstudio-0.1.0.vsix -R crossly-dev/crossly-visualstudio
+gh attestation verify crossly-visualstudio-0.1.1.vsix -R crossly-dev/crossly-visualstudio
 ```
 
 ## Files it recognises

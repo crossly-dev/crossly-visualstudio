@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-11-30
+
+### Changed
+
+- Display name is now "Crossly for Visual Studio", so the Visual Studio Marketplace listing gets its own name next to the VS Code extension.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added
@@ -13,4 +19,5 @@ All notable changes to this project are documented here. The format follows [Kee
 - Snippets: `crossly-recipe`, `crossly-recipe-condition`, `crossly-bundle`, `crossly-trigger`, `crossly-condition`, `crossly-action`, in the completion list and in Insert Snippet.
 - **Tools > Crossly**: Open Crossly Docs, Create API Token, and Add Crossly MCP Server... (writes the `npx -y @crossly/mcp` server into the `.mcp.json` GitHub Copilot agent mode reads).
 
+[0.1.1]: https://github.com/crossly-dev/crossly-visualstudio/releases/tag/v0.1.1
 [0.1.0]: https://github.com/crossly-dev/crossly-visualstudio/releases/tag/v0.1.0

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Id="Crossly.VisualStudio.c8de2421-98c2-4269-85b3-72d828e6bdb8" Version="0.1.0" Language="en-US" Publisher="Crossly" />
-    <DisplayName>Crossly</DisplayName>
+    <Identity Id="Crossly.VisualStudio.c8de2421-98c2-4269-85b3-72d828e6bdb8" Version="0.1.1" Language="en-US" Publisher="Crossly" />
+    <DisplayName>Crossly for Visual Studio</DisplayName>
     <Description xml:space="preserve">Crossly automation recipes and workflow files in Visual Studio: offline schema validation and completion, "did you mean" quick fixes, hover docs for every trigger, condition and action, snippets, and the Crossly MCP server for GitHub Copilot agent mode.</Description>
     <MoreInfo>https://github.com/crossly-dev/crossly-visualstudio</MoreInfo>
     <License>LICENSE</License>
