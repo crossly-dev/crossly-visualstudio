@@ -85,11 +85,11 @@ namespace Crossly.VisualStudio.Editor
         {
             if (!_timer.Dispatcher.CheckAccess())
             {
-                _ = ThreadHelper.JoinableTaskFactory.RunAsync(async () =>
+                ThreadHelper.JoinableTaskFactory.RunAsync(async () =>
                 {
                     await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
                     Restart();
-                });
+                }).FileAndForget("crossly/buffer/restart");
                 return;
             }
             _timer.Stop();
