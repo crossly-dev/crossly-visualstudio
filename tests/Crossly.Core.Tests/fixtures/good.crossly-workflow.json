@@ -1,0 +1,13 @@
+{
+  "$schema": "https://crossly.net/schemas/workflow-v1.json",
+  "format": "crossly.workflow",
+  "exportVersion": 1,
+  "name": "Thank buyers",
+  "graph": {
+    "version": 1,
+    "nodes": [
+      { "id": "sold", "type": "on.listing.sold", "name": "Sold", "position": { "x": 0, "y": 0 } },
+      { "id": "thanks", "type": "inbox.send_thank_you", "name": "Thank", "onError": "continue" }
+    ]
+  }
+}

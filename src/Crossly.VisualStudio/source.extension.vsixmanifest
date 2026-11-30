@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+  <Metadata>
+    <Identity Id="Crossly.VisualStudio.c8de2421-98c2-4269-85b3-72d828e6bdb8" Version="0.1.0" Language="en-US" Publisher="Crossly" />
+    <DisplayName>Crossly</DisplayName>
+    <Description xml:space="preserve">Crossly automation recipes and workflow files in Visual Studio: offline schema validation and completion, "did you mean" quick fixes, hover docs for every trigger, condition and action, snippets, and the Crossly MCP server for GitHub Copilot agent mode.</Description>
+    <MoreInfo>https://github.com/crossly-dev/crossly-visualstudio</MoreInfo>
+    <License>LICENSE</License>
+    <GettingStartedGuide>https://crossly.net/docs/api-automation</GettingStartedGuide>
+    <ReleaseNotes>https://github.com/crossly-dev/crossly-visualstudio/blob/main/CHANGELOG.md</ReleaseNotes>
+    <Icon>Resources\crossly-128.png</Icon>
+    <PreviewImage>Resources\crossly-200.png</PreviewImage>
+    <Tags>crossly;crosslisting;reselling;automation;recipe;workflow;json;json schema;mcp;copilot</Tags>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,19.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,19.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Pro" Version="[17.0,19.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Pro" Version="[17.0,19.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Enterprise" Version="[17.0,19.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+    <InstallationTarget Id="Microsoft.VisualStudio.Enterprise" Version="[17.0,19.0)">
+      <ProductArchitecture>arm64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" d:Source="Manual" Version="[4.8,)" />
+  </Dependencies>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.0,)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%;PkgdefProjectOutputGroup|" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" d:Source="Project" d:ProjectName="%CurrentProject%" Path="|%CurrentProject%|" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="Crossly.pkgdef" />
+  </Assets>
+</PackageManifest>

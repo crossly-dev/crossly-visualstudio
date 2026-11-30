@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # The extension compiles against the VS 2022 17.0 SDK so it loads in every 17.x (and 18.x) release.
+      - dependency-name: Microsoft.VisualStudio.SDK

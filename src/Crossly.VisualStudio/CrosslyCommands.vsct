@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+
+  <!-- Tools > Crossly > Open Crossly Docs | Create API Token | Add Crossly MCP Server... -->
+  <Commands package="guidCrosslyPackage">
+    <Menus>
+      <Menu guid="guidCrosslyCmdSet" id="CrosslyMenu" priority="0x0700" type="Menu">
+        <Parent guid="guidCrosslyCmdSet" id="ToolsMenuGroup" />
+        <Strings>
+          <ButtonText>Crossly</ButtonText>
+          <CommandName>Crossly</CommandName>
+        </Strings>
+      </Menu>
+    </Menus>
+
+    <Groups>
+      <Group guid="guidCrosslyCmdSet" id="ToolsMenuGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+      <Group guid="guidCrosslyCmdSet" id="CrosslyMenuGroup" priority="0x0100">
+        <Parent guid="guidCrosslyCmdSet" id="CrosslyMenu" />
+      </Group>
+    </Groups>
+
+    <Buttons>
+      <Button guid="guidCrosslyCmdSet" id="cmdidOpenDocs" priority="0x0100" type="Button">
+        <Parent guid="guidCrosslyCmdSet" id="CrosslyMenuGroup" />
+        <Strings>
+          <ButtonText>Open Crossly Docs</ButtonText>
+          <CanonicalName>Crossly.OpenDocs</CanonicalName>
+          <LocCanonicalName>Crossly.OpenDocs</LocCanonicalName>
+        </Strings>
+      </Button>
+      <Button guid="guidCrosslyCmdSet" id="cmdidCreateToken" priority="0x0101" type="Button">
+        <Parent guid="guidCrosslyCmdSet" id="CrosslyMenuGroup" />
+        <Strings>
+          <ButtonText>Create API Token</ButtonText>
+          <CanonicalName>Crossly.CreateApiToken</CanonicalName>
+          <LocCanonicalName>Crossly.CreateApiToken</LocCanonicalName>
+        </Strings>
+      </Button>
+      <Button guid="guidCrosslyCmdSet" id="cmdidAddMcpServer" priority="0x0102" type="Button">
+        <Parent guid="guidCrosslyCmdSet" id="CrosslyMenuGroup" />
+        <Strings>
+          <ButtonText>Add Crossly MCP Server...</ButtonText>
+          <CanonicalName>Crossly.AddMcpServer</CanonicalName>
+          <LocCanonicalName>Crossly.AddMcpServer</LocCanonicalName>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+
+  <Symbols>
+    <GuidSymbol name="guidCrosslyPackage" value="{ebbdd151-f761-45c8-8d93-e8c43fad27b3}" />
+    <GuidSymbol name="guidCrosslyCmdSet" value="{9a674697-a809-4d5e-bf45-7a45a5f76e1c}">
+      <IDSymbol name="ToolsMenuGroup" value="0x1020" />
+      <IDSymbol name="CrosslyMenu" value="0x1030" />
+      <IDSymbol name="CrosslyMenuGroup" value="0x1040" />
+      <IDSymbol name="cmdidOpenDocs" value="0x0100" />
+      <IDSymbol name="cmdidCreateToken" value="0x0101" />
+      <IDSymbol name="cmdidAddMcpServer" value="0x0102" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

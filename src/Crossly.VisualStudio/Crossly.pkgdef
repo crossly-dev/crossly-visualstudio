@@ -1,0 +1,4 @@
+; Registers the Crossly code snippets (Snippets\crossly.snippet) for the JSON editor, so they appear in
+; Insert Snippet (Ctrl+K, Ctrl+X) and the Code Snippets Manager under JSON.
+[$RootKey$\Languages\CodeExpansions\JSON\Paths]
+"Crossly"="$PackageFolder$\Snippets"

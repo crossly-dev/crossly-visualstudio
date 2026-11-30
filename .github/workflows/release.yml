@@ -1,0 +1,68 @@
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - uses: microsoft/setup-msbuild@v3
+      - name: Tag matches the VSIX manifest version
+        shell: pwsh
+        run: |
+          [xml]$m = Get-Content src/Crossly.VisualStudio/source.extension.vsixmanifest
+          $version = $m.PackageManifest.Metadata.Identity.Version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match manifest version $version" }
+          "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - run: node scripts/gen-snippets.js --check
+      - run: dotnet test tests/Crossly.Core.Tests/Crossly.Core.Tests.csproj -c Release
+      - name: Build the VSIX
+        run: msbuild src/Crossly.VisualStudio/Crossly.VisualStudio.csproj /restore /p:Configuration=Release /v:m /nologo
+      - name: Package
+        shell: pwsh
+        run: |
+          ./scripts/check-vsix.ps1 -Vsix src/Crossly.VisualStudio/bin/Release/crossly-visualstudio.vsix
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item src/Crossly.VisualStudio/bin/Release/crossly-visualstudio.vsix "dist/crossly-visualstudio-$env:VERSION.vsix"
+          Push-Location dist
+          Get-ChildItem *.vsix | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLower(), $_.Name } | Out-File SHA256SUMS -Encoding ascii
+          Get-Content SHA256SUMS
+          Pop-Location
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/*.vsix
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vsix
+          path: dist/
+      # Publishing is opt-in: set the repository variable PUBLISH_VS to 'true' once version 0.1.0 is on the
+      # Visual Studio Marketplace under the "crossly" publisher and the VS_MARKETPLACE_PAT secret (an Azure
+      # DevOps personal access token, organization "All accessible organizations", scope Marketplace > Manage) is set.
+      - name: Publish to the Visual Studio Marketplace
+        if: vars.PUBLISH_VS == 'true'
+        shell: pwsh
+        env:
+          VS_MARKETPLACE_PAT: ${{ secrets.VS_MARKETPLACE_PAT }}
+        run: |
+          $publisher = Get-ChildItem "$env:USERPROFILE\.nuget\packages\microsoft.vssdk.buildtools" -Recurse -Filter VsixPublisher.exe | Where-Object { $_.FullName -notmatch '\\lib\\' } | Select-Object -First 1
+          if (-not $publisher) { throw 'VsixPublisher.exe not found in the Microsoft.VSSDK.BuildTools package' }
+          & $publisher.FullName publish -payload "dist/crossly-visualstudio-$env:VERSION.vsix" -publishManifest publishManifest.json -personalAccessToken $env:VS_MARKETPLACE_PAT
+          if ($LASTEXITCODE -ne 0) { throw "VsixPublisher failed with exit code $LASTEXITCODE" }
+      - name: GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk -v h="## [${GITHUB_REF_NAME#v}]" 'index($0, h) == 1 {f=1; next} /^## / && f {exit} f' CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes "${notes:-See CHANGELOG.md}" --verify-tag

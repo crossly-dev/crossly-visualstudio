@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json.schemastore.org/vsix-publish",
+  "categories": ["coding", "programming languages"],
+  "identity": {
+    "internalName": "crossly-visualstudio",
+    "tags": ["crossly", "crosslisting", "reselling", "automation", "json", "json schema", "snippets", "mcp", "copilot"]
+  },
+  "overview": "README.md",
+  "priceCategory": "free",
+  "publisher": "crossly",
+  "private": false,
+  "qna": true,
+  "repo": "https://github.com/crossly-dev/crossly-visualstudio"
+}

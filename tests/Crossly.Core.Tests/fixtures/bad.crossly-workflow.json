@@ -1,0 +1,9 @@
+{
+  "name": "Typos",
+  "graph": {
+    "nodes": [
+      { "id": "Sold Node", "type": "on.listing.sold", "name": "Sold", "onErorr": "stop" },
+      { "id": "x", "type": "flow.if", "name": "If", "onError": "contineu" }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 6 * * 1' # weekly: catches drift between the bundled and the live recipe schema
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - uses: microsoft/setup-msbuild@v3
+      - name: Snippets match the schema
+        run: node scripts/gen-snippets.js --check
+      - name: Bundled recipe schema matches crossly.net
+        run: node scripts/check-live-schema.js
+      - name: Fetch the public recipe corpus
+        shell: bash
+        run: git clone --depth 1 https://github.com/crossly-dev/crossly-recipes recipes-corpus || echo "crossly-recipes not reachable; the corpus test is skipped"
+      - name: Unit tests (parser, validator, did-you-mean, hover, completion, snippets, MCP config; warnings are errors)
+        run: dotnet test tests/Crossly.Core.Tests/Crossly.Core.Tests.csproj -c Release --logger "console;verbosity=normal"
+        env:
+          RECIPES_DIR: ${{ github.workspace }}\recipes-corpus
+      - name: Build the VSIX (MSBuild + VSSDK)
+        run: msbuild src/Crossly.VisualStudio/Crossly.VisualStudio.csproj /restore /p:Configuration=Release /v:m /nologo
+      - name: Check the VSIX
+        shell: pwsh
+        run: ./scripts/check-vsix.ps1 -Vsix src/Crossly.VisualStudio/bin/Release/crossly-visualstudio.vsix
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vsix
+          path: src/Crossly.VisualStudio/bin/Release/crossly-visualstudio.vsix
