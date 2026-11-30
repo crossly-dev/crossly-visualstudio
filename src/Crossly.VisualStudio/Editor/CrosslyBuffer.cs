@@ -85,7 +85,11 @@ namespace Crossly.VisualStudio.Editor
         {
             if (!_timer.Dispatcher.CheckAccess())
             {
-                _timer.Dispatcher.BeginInvoke(new Action(Restart));
+                _ = ThreadHelper.JoinableTaskFactory.RunAsync(async () =>
+                {
+                    await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
+                    Restart();
+                });
                 return;
             }
             _timer.Stop();
