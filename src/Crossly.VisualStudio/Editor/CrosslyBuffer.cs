@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Threading;
 using Crossly.Core;
+using Microsoft.VisualStudio.Shell;
 using Microsoft.VisualStudio.Text;
 
 namespace Crossly.VisualStudio.Editor
@@ -45,12 +46,15 @@ namespace Crossly.VisualStudio.Editor
         {
             _buffer = buffer;
             _document = document;
-            _timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(300) };
-            _timer.Tick += (s, e) =>
+            // Analysis runs on the UI thread (the Error List needs it), whichever thread created the buffer.
+            var ui = System.Windows.Application.Current?.Dispatcher ?? Dispatcher.CurrentDispatcher;
+            _timer = new DispatcherTimer(TimeSpan.FromMilliseconds(300), DispatcherPriority.Background, (s, e) =>
             {
+                ThreadHelper.ThrowIfNotOnUIThread();
                 _timer.Stop();
                 Analyze();
-            };
+            }, ui);
+            _timer.Stop();
             _buffer.Changed += (s, e) => Restart();
             if (_document != null)
             {
@@ -59,7 +63,7 @@ namespace Crossly.VisualStudio.Editor
                     if ((e.FileActionType & FileActionTypes.DocumentRenamed) != 0) Restart();
                 };
             }
-            Analyze();
+            Restart();
         }
 
         public static bool IsJsonFile(string path) =>
@@ -79,12 +83,18 @@ namespace Crossly.VisualStudio.Editor
 
         void Restart()
         {
+            if (!_timer.Dispatcher.CheckAccess())
+            {
+                _timer.Dispatcher.BeginInvoke(new Action(Restart));
+                return;
+            }
             _timer.Stop();
             _timer.Start();
         }
 
         void Analyze()
         {
+            ThreadHelper.ThrowIfNotOnUIThread();
             var snapshot = _buffer.CurrentSnapshot;
             var text = snapshot.GetText();
             var kind = CrosslyFiles.Classify(FilePath, text);
