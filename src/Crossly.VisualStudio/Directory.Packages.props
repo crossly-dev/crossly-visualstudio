@@ -1,0 +1,11 @@
+<Project>
+  <!-- Versions of the VSIX project's packages live here so Dependabot (Linux) can read and bump
+       them without evaluating the project's Windows-only VSSDK targets. Scoped to this folder. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.VisualStudio.SDK" Version="17.0.32112.339" />
+    <PackageVersion Include="Microsoft.VSSDK.BuildTools" Version="17.14.2120" />
+  </ItemGroup>
+</Project>
