@@ -4,12 +4,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
-  # VSIX packages are versioned centrally in src/Crossly.VisualStudio/Directory.Packages.props so Dependabot
-  # (Linux) can read them without evaluating the csproj's Windows-only VSSDK targets; the VS SDK stays pinned on purpose.
+  # Only the test project: Dependabot runs on Linux and cannot evaluate the VSIX project
+  # (src/Crossly.VisualStudio imports the Windows-only VSSDK targets, so every run failed with
+  # dependency_file_not_found). The VSIX project's own packages are the pinned VS 2022 17.0 SDK
+  # (deliberately not updated) and Microsoft.VSSDK.BuildTools, which is bumped by hand.
   - package-ecosystem: nuget
-    directories:
-      - /tests/Crossly.Core.Tests
-      - /src/Crossly.VisualStudio
+    directory: /tests/Crossly.Core.Tests
     schedule:
       interval: weekly
     ignore:
