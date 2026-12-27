@@ -1,0 +1,76 @@
+name: update-vssdk
+# Dependabot (Linux) cannot evaluate the VSIX csproj (Windows-only VSSDK targets), so this job bumps
+# Microsoft.VSSDK.BuildTools itself: latest stable from NuGet, build + test, then a pull request.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  bump:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CSPROJ: src/Crossly.VisualStudio/Crossly.VisualStudio.csproj
+      BRANCH: deps/vssdk-buildtools
+    steps:
+      - uses: actions/checkout@v7
+      - name: Find a newer stable version
+        id: ver
+        shell: pwsh
+        run: |
+          $xml = Get-Content $env:CSPROJ -Raw
+          if ($xml -notmatch 'Include="Microsoft\.VSSDK\.BuildTools"\s+Version="([^"]+)"') { throw 'Microsoft.VSSDK.BuildTools reference not found' }
+          $current = $Matches[1]
+          $all = (Invoke-RestMethod 'https://api.nuget.org/v3-flatcontainer/microsoft.vssdk.buildtools/index.json').versions
+          $latest = $all | Where-Object { $_ -notmatch '-' } | Sort-Object { [version]$_ } | Select-Object -Last 1
+          Write-Host "current=$current latest=$latest"
+          $newer = [version]$latest -gt [version]$current
+          "current=$current" >> $env:GITHUB_OUTPUT
+          "latest=$latest" >> $env:GITHUB_OUTPUT
+          "newer=$($newer.ToString().ToLower())" >> $env:GITHUB_OUTPUT
+      - name: Apply the new version
+        if: steps.ver.outputs.newer == 'true'
+        shell: pwsh
+        run: |
+          $c = Get-Content $env:CSPROJ -Raw
+          $c = $c -replace '(Include="Microsoft\.VSSDK\.BuildTools"\s+Version=")[^"]+', "`${1}${{ steps.ver.outputs.latest }}"
+          [IO.File]::WriteAllText((Resolve-Path $env:CSPROJ), $c)
+          git diff --stat
+      - uses: actions/setup-dotnet@v6
+        if: steps.ver.outputs.newer == 'true'
+        with:
+          dotnet-version: 8.0.x
+      - uses: microsoft/setup-msbuild@v3
+        if: steps.ver.outputs.newer == 'true'
+      - name: Unit tests
+        if: steps.ver.outputs.newer == 'true'
+        run: dotnet test tests/Crossly.Core.Tests/Crossly.Core.Tests.csproj -c Release
+      - name: Build the VSIX (MSBuild + VSSDK)
+        if: steps.ver.outputs.newer == 'true'
+        run: msbuild $env:CSPROJ /restore /p:Configuration=Release /v:m /nologo
+      - name: Check the VSIX
+        if: steps.ver.outputs.newer == 'true'
+        shell: pwsh
+        run: ./scripts/check-vsix.ps1 -Vsix src/Crossly.VisualStudio/bin/Release/crossly-visualstudio.vsix
+      - name: Open or update the pull request
+        if: steps.ver.outputs.newer == 'true'
+        shell: bash
+        run: |
+          set -e
+          cur='${{ steps.ver.outputs.current }}'; new='${{ steps.ver.outputs.latest }}'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B "$BRANCH"
+          git add "$CSPROJ"
+          git commit -m "Bump Microsoft.VSSDK.BuildTools from $cur to $new"
+          git push --force origin "$BRANCH"
+          title="Bump Microsoft.VSSDK.BuildTools from $cur to $new"
+          body="Bumps Microsoft.VSSDK.BuildTools from $cur to $new. Unit tests, the VSIX build and the VSIX check passed in the update-vssdk workflow."
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr edit "$BRANCH" --title "$title" --body "$body"
+          else
+            gh pr create --head "$BRANCH" --base main --title "$title" --body "$body"
+          fi

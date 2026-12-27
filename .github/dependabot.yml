@@ -4,10 +4,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
-  # Only the test project: Dependabot runs on Linux and cannot evaluate the VSIX project
-  # (src/Crossly.VisualStudio imports the Windows-only VSSDK targets, so every run failed with
-  # dependency_file_not_found). The VSIX project's own packages are the pinned VS 2022 17.0 SDK
-  # (deliberately not updated) and Microsoft.VSSDK.BuildTools, which is bumped by hand.
+  # Dependabot (Linux) cannot evaluate the VSIX csproj (Windows-only VSSDK targets: dependency_file_not_found), so it scans only the test project.
+  # Microsoft.VSSDK.BuildTools is bumped by .github/workflows/update-vssdk.yml (weekly PR); the VS SDK is pinned to 17.0 on purpose.
   - package-ecosystem: nuget
     directory: /tests/Crossly.Core.Tests
     schedule:
