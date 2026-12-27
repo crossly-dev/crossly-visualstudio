@@ -1,6 +1,39 @@
-# Crossly for Visual Studio
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
 
-[![ci](https://github.com/crossly-dev/crossly-visualstudio/actions/workflows/ci.yml/badge.svg)](https://github.com/crossly-dev/crossly-visualstudio/actions/workflows/ci.yml) [![release](https://github.com/crossly-dev/crossly-visualstudio/actions/workflows/release.yml/badge.svg)](https://github.com/crossly-dev/crossly-visualstudio/actions/workflows/release.yml) [![license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/crossly-dev/crossly-visualstudio/blob/main/LICENSE)
+<h1 align="center">Crossly for Visual Studio</h1>
+
+<p align="center">Check Crossly automation recipes and workflow files as you type in Visual Studio 2022 and 2026, and add the Crossly MCP server to GitHub Copilot.</p>
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-integration.svg" alt="official integration" height="28"></a><br>
+  <a href="https://github.com/crossly-dev/crossly-visualstudio/actions/workflows/ci.yml"><img src="https://github.com/crossly-dev/crossly-visualstudio/actions/workflows/ci.yml/badge.svg" alt="ci" height="20"></a> <a href="https://github.com/crossly-dev/crossly-visualstudio/actions/workflows/release.yml"><img src="https://github.com/crossly-dev/crossly-visualstudio/actions/workflows/release.yml/badge.svg" alt="release" height="20"></a> <a href="https://github.com/crossly-dev/crossly-visualstudio/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-visualstudio" alt="License" height="20"></a>
+</p>
+
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/api-automation">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
+
+## Quick start
+
+1. Download the `.vsix` from the [latest release](https://github.com/crossly-dev/crossly-visualstudio/releases/latest), double-click it and restart Visual Studio.
+2. Save this as `thank-buyers.crossly-recipe.json`:
+
+```json
+{
+  "$schema": "https://crossly.net/schemas/automation-recipe-v1.json",
+  "schemaVersion": 1,
+  "name": "Thank buyers after a sale",
+  "trigger": { "type": "listing.sold" },
+  "action": { "type": "inbox.send_thank_you" }
+}
+```
+
+3. Change `listing.sold` to `listing.sol`. Visual Studio squiggles it, lists it in the Error List and offers **Change to "listing.sold"** on Ctrl+.
 
 The [Crossly](https://crossly.net) extension for Visual Studio 2022 (17.0 and later, x64 and Arm64) and Visual Studio 2026. It is the Visual Studio counterpart of [crossly-vscode](https://github.com/crossly-dev/crossly-vscode) and [crossly-jetbrains](https://github.com/crossly-dev/crossly-jetbrains).
 
@@ -17,7 +50,7 @@ Validation, completion and snippets never touch the network or your account. New
 
 ## Install
 
-In Visual Studio: **Extensions > Manage Extensions**, search for **Crossly**, then restart Visual Studio. Or download `crossly-visualstudio-<version>.vsix` from the [latest release](https://github.com/crossly-dev/crossly-visualstudio/releases/latest) and double-click it.
+Download `crossly-visualstudio-<version>.vsix` from the [latest release](https://github.com/crossly-dev/crossly-visualstudio/releases/latest), double-click it and restart Visual Studio. The extension is not on the Visual Studio Marketplace yet; the release workflow publishes it there once that is switched on.
 
 Every release VSIX has [build provenance](https://github.com/crossly-dev/crossly-visualstudio/attestations); check it before installing with:
 
@@ -78,12 +111,16 @@ Releases: bump `Version` in `source.extension.vsixmanifest` (and `Properties/Ass
 - [crossly-recipes](https://github.com/crossly-dev/crossly-recipes): shared automation recipes
 - [crossly-mcp](https://github.com/crossly-dev/crossly-mcp): the Crossly MCP server
 
-## Links
-
-- [Create a free Crossly account](https://crossly.net/register)
-- [Crossly docs](https://crossly.net/docs)
-- [All Crossly developer tools](https://github.com/crossly-dev)
-
 ## License
 
 [MIT](https://github.com/crossly-dev/crossly-visualstudio/blob/main/LICENSE)
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
